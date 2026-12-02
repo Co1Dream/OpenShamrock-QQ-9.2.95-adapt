@@ -278,10 +278,6 @@ internal object AioListener : IKernelMsgListener {
 
     }
 
-    override fun onMiscDataChanged(arrayList: ArrayList<MiscData>?) {
-
-    }
-
     override fun onRecvMsgSvrRspTransInfo(
         j2: Long,
         contact: Contact?,
@@ -296,8 +292,6 @@ internal object AioListener : IKernelMsgListener {
     override fun onRecvSysMsg(arrayList: ArrayList<Byte>?) {
         LogCenter.log("onRecvSysMsg(${arrayList.toString()})", Level.DEBUG)
     }
-
-    override fun onBusinessNotification(arrayList: ArrayList<BusinessNotification>?) {}
 
     override fun onContactUnreadCntUpdate(unreadMap: HashMap<Int, HashMap<String, UnreadCntInfo>>) {
         // 推送未读消息数量

@@ -7,8 +7,6 @@ import java.util.HashMap;
 public interface IKernelMsgListener {
     void onAddSendMsg(MsgRecord msgRecord);
 
-    void onBusinessNotification(ArrayList<BusinessNotification> arrayList);
-
     void onContactUnreadCntUpdate(HashMap<Integer, HashMap<String, UnreadCntInfo>> map);
 
     void onCustomWithdrawConfigUpdate(CustomWithdrawConfig customWithdrawConfig);
@@ -46,8 +44,6 @@ public interface IKernelMsgListener {
     void onLineDev(ArrayList<DevInfo> arrayList);
 
     void onLogLevelChanged(long j16);
-
-    void onMiscDataChanged(ArrayList<MiscData> arrayList);
 
     void onMsgBoxChanged(ArrayList<ContactMsgBoxInfo> arrayList);
 

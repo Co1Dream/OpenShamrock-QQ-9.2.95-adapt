@@ -67,7 +67,7 @@ internal object PacketSvc: BaseSvc() {
                     msgTime = System.currentTimeMillis() / 1000,
                     u2 = 1,
                     u3 = msgSeq,
-                    msgRandom = msgService.getMsgUniqueId(System.currentTimeMillis()),
+                    msgRandom = msgService.generateMsgUniqueId(MsgConstant.KCHATTYPEC2C, System.currentTimeMillis()),
                     u4 = msgSeq - 2,
                     u5 = msgSeq
                 ),

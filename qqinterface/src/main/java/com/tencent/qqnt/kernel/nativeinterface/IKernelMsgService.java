@@ -18,7 +18,7 @@ public interface IKernelMsgService {
 
     void addLocalRecordMsg(com.tencent.qqnt.kernelpublic.nativeinterface.Contact contact, long msgId, MsgElement elem, HashMap<Integer, MsgAttributeInfo> hashMap, boolean z, IOperateCallback callback);
 
-    long getMsgUniqueId(long time);
+    long generateMsgUniqueId(int chatType, long time);
 
     void addSendMsg(long msgId, com.tencent.qqnt.kernelpublic.nativeinterface.Contact contact, ArrayList<MsgElement> msgList, HashMap<Integer, MsgAttributeInfo> hashMap);
 

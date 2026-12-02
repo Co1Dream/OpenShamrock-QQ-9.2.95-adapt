@@ -20,16 +20,8 @@ internal object GroupEventListener: IKernelGroupListener {
         LogCenter.log("onGetGroupBulletinListResult($j2, $str, $groupBulletinListResult)")
     }
 
-    override fun onGroupAIOSlotInfoChange(arrayList: ArrayList<GroupAIOSlotInfo>?) {
-        LogCenter.log("onGroupAIOSlotInfoChange(${arrayList?.size ?: 0})")
-    }
-
     override fun onGroupAdd(j2: Long) {
         LogCenter.log("onGroupAdd($j2)")
-    }
-
-    override fun onGroupAiAuthBlacklistChanged(hashMap: HashMap<Long, Int>?) {
-        LogCenter.log("onGroupAiAuthBlacklistChanged(${hashMap?.size ?: 0})")
     }
 
     override fun onGroupAllInfoChange(groupAllInfo: GroupAllInfo?) {
@@ -67,13 +59,6 @@ internal object GroupEventListener: IKernelGroupListener {
         LogCenter.log("onGroupDetailInfoChange($groupDetailInfo)")
     }
 
-    override fun onGroupDragonListChange(
-        j2: Long,
-        arrayList: ArrayList<GroupDragonLadderCollectInfo>?
-    ) {
-        LogCenter.log("onGroupDragonListChange($j2, ${arrayList?.size ?: 0})")
-    }
-
     override fun onGroupEssenceListChange(j2: Long) {
         LogCenter.log("onGroupEssenceListChange($j2)")
     }
@@ -105,13 +90,6 @@ internal object GroupEventListener: IKernelGroupListener {
         groupMemberLevelInfo: GroupMemberLevelInfo?
     ) {
         LogCenter.log("onGroupMemberLevelInfoChange($j2, $groupMemberLevelInfo)")
-    }
-
-    override fun onGroupMemberNewExtInfoChange(
-        j2: Long,
-        arrayList: ArrayList<GroupMemberNewExtInfo>?
-    ) {
-        LogCenter.log("onGroupMemberNewExtInfoChange($j2, ${arrayList?.size ?: 0})")
     }
 
     override fun onGroupNotifiesUnreadCountUpdated(z: Boolean, j2: Long, i2: Int) {
@@ -166,19 +144,6 @@ internal object GroupEventListener: IKernelGroupListener {
         LogCenter.log("onGroupStatisticInfoChange($j2, $groupStatisticInfo)")
     }
 
-    override fun onGroupStatusBarChange(j2: Long, queryGroupStatusBarRsp: QueryGroupStatusBarRsp?) {
-        LogCenter.log("onGroupStatusBarChange($j2, $queryGroupStatusBarRsp)")
-    }
-
-    override fun onGroupTopBannerDataNotify(
-        j2: Long,
-        queryGroupTopBannersRsp: QueryGroupTopBannersRsp?,
-        queryGroupTopBannersRsp2: QueryGroupTopBannersRsp?,
-        arrayList: ArrayList<OnlineBanner>?
-    ) {
-        LogCenter.log("onGroupTopBannerDataNotify($j2, $queryGroupTopBannersRsp, $queryGroupTopBannersRsp2, ${arrayList?.size ?: 0})")
-    }
-
     override fun onGroupsMsgMaskResult(arrayList: ArrayList<GroupMsgMaskInfo>?) {
         LogCenter.log("onGroupsMsgMaskResult($arrayList)")
     }
@@ -211,13 +176,6 @@ internal object GroupEventListener: IKernelGroupListener {
         LogCenter.log("onMemberListChange($groupMemberListChangeInfo)")
     }
 
-    override fun onQunCommonStatusBarChange(
-        j2: Long,
-        queryQunCommonStatusBarRsp: QueryQunCommonStatusBarRsp?
-    ) {
-        LogCenter.log("onQunCommonStatusBarChange($j2, $queryQunCommonStatusBarRsp)")
-    }
-
     override fun onSearchMemberChange(
         str: String?,
         str2: String?,
@@ -225,10 +183,6 @@ internal object GroupEventListener: IKernelGroupListener {
         hashMap: HashMap<String, MemberInfo>?
     ) {
         LogCenter.log("onSearchMemberChange($str, $str2, $arrayList, $hashMap)")
-    }
-
-    override fun onSetGroupMemberFlagGroceryInfoFinish(j2: Long, i2: Int, i3: Int) {
-        LogCenter.log("onSetGroupMemberFlagGroceryInfoFinish($j2, $i2, $i3)")
     }
 
     override fun onShutUpMemberListChanged(j2: Long, arrayList: ArrayList<MemberInfo>?) {

@@ -3,6 +3,7 @@ package com.tencent.qqnt.msg.api;
 import com.tencent.mobileqq.qroute.QRouteApi;
 import com.tencent.qqnt.kernel.nativeinterface.*;
 import com.tencent.qqnt.kernelpublic.nativeinterface.Contact;
+import com.tencent.qqnt.kernelpublic.nativeinterface.LocalGrayTipElement;
 
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -33,10 +34,6 @@ public interface IMsgService extends QRouteApi {
 
     void deleteMsg(@NotNull Contact contact, @Nullable ArrayList<Long> arrayList, @Nullable IOperateCallback iOperateCallback);
 
-    void deleteRecallMsg(@Nullable Contact contact, long j2, @Nullable IOperateCallback iOperateCallback);
-
-    void deleteRecallMsgForLocal(@Nullable Contact contact, long j2, @Nullable IOperateCallback iOperateCallback);
-
     void deleteReplyDraft(@NotNull Contact contact, long j2, @Nullable IOperateCallback iOperateCallback);
 
     //@NotNull
@@ -52,18 +49,8 @@ public interface IMsgService extends QRouteApi {
 
     //void getAioFirstViewLatestMsgs(@NotNull Contact contact, int i2, @NotNull IGetAioFirstViewLatestMsgCallback iGetAioFirstViewLatestMsgCallback);
 
-    void getAllDirectSessionUnreadCntInfo(@Nullable IUnreadCntCallback iUnreadCntCallback);
-
-    void getAllGuildUnreadCntInfo(@Nullable IUnreadCntCallback iUnreadCntCallback);
-
     @Nullable
     GroupAnonymousInfo getAnonymousInfo(@Nullable String str);
-
-    void getCategoryUnreadCntInfo(@Nullable Contact contact, @Nullable IUnreadCntCallback iUnreadCntCallback);
-
-    void getChannelEventFlow(@Nullable Contact contact);
-
-    void getChannelEventFlow(@Nullable String str, @Nullable String str2, @Nullable Integer num);
 
     void getChannelFreqLimitInfo(@Nullable Contact contact);
 
@@ -83,8 +70,6 @@ public interface IMsgService extends QRouteApi {
 
     //void getGuestMsgByRange(@Nullable Contact contact, long j2, int i2, boolean z, int i3, @Nullable IGuestMsgOperateCallback iGuestMsgOperateCallback);
 
-    void getGuildFeedsUnreadCntInfo(@Nullable Contact contact, @Nullable IUnreadCntCallback iUnreadCntCallback);
-
    // void getGuildGroupBubble(@NotNull Contact contact, boolean z, @Nullable IGetGuildGroupBubbleCallback iGetGuildGroupBubbleCallback);
 
     //void getGuildGroupTransData(@Nullable Contact contact, @Nullable IGetGuildBinaryDataCallback iGetGuildBinaryDataCallback);
@@ -96,9 +81,7 @@ public interface IMsgService extends QRouteApi {
 
     //void getLatestDbMsgs(@NotNull Contact contact, int i2, @NotNull IMsgOperateCallback iMsgOperateCallback);
 
-    void getMsgAbstract(@NotNull Contact contact, long j2, @Nullable IGProGetMsgAbstractsCallback iGProGetMsgAbstractsCallback);
-
-    void getMsgAbstracts(@Nullable String str, @Nullable ArrayList<String> arrayList, @Nullable IGProGetMsgAbstractsCallback iGProGetMsgAbstractsCallback);
+    void getMsgAbstract(@NotNull Contact contact, long j2, @Nullable IGetMsgAbstractsCallback callback);
 
     void getMsgByClientSeqAndTime(@Nullable Contact contact, long clientSeq, long time, @Nullable IMsgOperateCallback iMsgOperateCallback);
 
@@ -142,10 +125,6 @@ public interface IMsgService extends QRouteApi {
     void getSingleMsg(@Nullable Contact contact, long j2, @Nullable IMsgOperateCallback iMsgOperateCallback);
 
     void getSourceOfReplyMsg(@Nullable Contact contact, long j2, long j3, @Nullable IMsgOperateCallback iMsgOperateCallback);
-
-    void getUnreadCntInfo(@Nullable Contact contact, @Nullable IUnreadCntCallback iUnreadCntCallback);
-
-    void getUnreadCntInfo(@Nullable ArrayList<Contact> arrayList, @Nullable IUnreadCntCallback iUnreadCntCallback);
 
    // void init(@Nullable k kVar);
 
@@ -240,27 +219,19 @@ public interface IMsgService extends QRouteApi {
 
     void sendSummonMsg(@NotNull Contact contact, @NotNull ArrayList<MsgElement> arrayList, @Nullable IOperateCallback iOperateCallback);
 
-    void setAllGuildMsgRead(@Nullable IOperateCallback iOperateCallback);
-
     void setBuildMode(int i2);
 
     void setConfigurationServiceData(@NotNull HashMap<Long, String> hashMap);
 
-    void setCurOnScreenMsg(@NotNull Contact contact, int i2, @NotNull ArrayList<Long> arrayList);
-
     void setDraft(@NotNull Contact contact, @NotNull ArrayList<MsgElement> arrayList, @Nullable IOperateCallback iOperateCallback);
 
     void setFocusOnGuild(boolean z);
-
-    void setFocusSession(@NotNull Contact contact, boolean z, int i2);
 
     void setGroupGuildBubbleRead(@NotNull Contact contact, @Nullable IOperateCallback iOperateCallback);
 
     void setGroupGuildFlag(int i2);
 
     //void setGroupGuildMsgRead(@NotNull Contact contact, @NotNull ArrayList<SceneInfoParam> arrayList, boolean z, boolean z2, @Nullable IOperateCallback iOperateCallback);
-
-    void setGuildMsgRead(@Nullable String str, @Nullable IOperateCallback iOperateCallback);
 
     void setGuildTabUserFlag(int i2);
 
